@@ -1,0 +1,73 @@
+<div class="search-form" role="search">
+
+  <!-- Request Number – debounce via input event -->
+  <mat-form-field appearance="outline" class="field-wide">
+    <mat-label>Request Number</mat-label>
+    <input matInput
+           [(ngModel)]="requestNumber"
+           (input)="onFieldChange()"
+           placeholder="e.g. REQ-000"
+           aria-label="Request number partial search" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <!-- Status multi-select -->
+  <mat-form-field appearance="outline" class="field-medium">
+    <mat-label>Status</mat-label>
+    <mat-select [(ngModel)]="status"
+                multiple
+                (ngModelChange)="onFieldChange()"
+                aria-label="Filter by status">
+      <mat-option *ngFor="let opt of statusOptions" [value]="opt.value">
+        {{ opt.label }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Request Type multi-select -->
+  <mat-form-field appearance="outline" class="field-medium">
+    <mat-label>Request Type</mat-label>
+    <mat-select [(ngModel)]="requestType"
+                multiple
+                (ngModelChange)="onFieldChange()"
+                aria-label="Filter by request type">
+      <mat-option *ngFor="let opt of requestTypeOptions" [value]="opt.value">
+        {{ opt.label }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Created From -->
+  <mat-form-field appearance="outline" class="field-date">
+    <mat-label>Created From</mat-label>
+    <input matInput
+           [matDatepicker]="pickerFrom"
+           [(ngModel)]="createdFrom"
+           (ngModelChange)="onFieldChange()"
+           aria-label="Created from date" />
+    <mat-datepicker-toggle matIconSuffix [for]="pickerFrom" />
+    <mat-datepicker #pickerFrom />
+  </mat-form-field>
+
+  <!-- Created To -->
+  <mat-form-field appearance="outline" class="field-date">
+    <mat-label>Created To</mat-label>
+    <input matInput
+           [matDatepicker]="pickerTo"
+           [(ngModel)]="createdTo"
+           (ngModelChange)="onFieldChange()"
+           aria-label="Created to date" />
+    <mat-datepicker-toggle matIconSuffix [for]="pickerTo" />
+    <mat-datepicker #pickerTo />
+  </mat-form-field>
+
+  <!-- Reset -->
+  <button mat-stroked-button type="button"
+          (click)="onReset()"
+          aria-label="Reset all filters"
+          class="reset-btn">
+    <mat-icon>clear</mat-icon>
+    Reset
+  </button>
+
+</div>

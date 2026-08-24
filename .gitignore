@@ -1,0 +1,20 @@
+# .NET build outputs
+bin/
+obj/
+
+# Angular build output
+frontend/dist/
+frontend/.angular/
+frontend/node_modules/
+
+# IDE
+.vs/
+*.user
+.vscode/
+
+# Kiro internal files
+.kiro/
+
+# OS
+.DS_Store
+Thumbs.db

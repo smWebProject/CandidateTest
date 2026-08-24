@@ -1,0 +1,20 @@
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 16px;
+}
+
+.field-wide   { min-width: 220px; flex: 2; }
+.field-medium { min-width: 180px; flex: 1; }
+.field-date   { min-width: 160px; flex: 1; }
+
+.reset-btn {
+  align-self: center;
+  margin-top: 4px;
+}

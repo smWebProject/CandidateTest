@@ -1,0 +1,42 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span>Requests Search</span>
+  <span class="spacer"></span>
+
+  <!-- Simulated auth toggle (demo only) -->
+  <span class="auth-demo">
+    <label for="userIdInput">User ID:</label>
+    <input id="userIdInput" type="number" [(ngModel)]="userId"
+           class="user-id-input" min="1" max="5"
+           (change)="onAdminToggle()" aria-label="Simulated user ID" />
+
+    <mat-slide-toggle [(ngModel)]="isAdmin" (change)="onAdminToggle()"
+                      aria-label="Toggle administrator mode">
+      Admin
+    </mat-slide-toggle>
+  </span>
+</mat-toolbar>
+
+<main class="page-content">
+
+  <!-- Filter form -->
+  <app-search-form
+    [initialParams]="currentParams"
+    (filtersChanged)="onFiltersChanged($event)"
+    (resetRequested)="onReset()">
+  </app-search-form>
+
+  <!-- Results table (handles its own loading/error/empty states) -->
+  <app-results-table
+    [items]="items"
+    [totalCount]="totalCount"
+    [page]="currentParams.page"
+    [pageSize]="currentParams.pageSize"
+    [sortBy]="currentParams.sortBy"
+    [sortDirection]="currentParams.sortDirection"
+    [loading]="loading"
+    [error]="errorMsg"
+    (sortChanged)="onSortChanged($event)"
+    (pageChanged)="onPageChanged($event)">
+  </app-results-table>
+
+</main>

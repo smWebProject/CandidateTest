@@ -1,0 +1,31 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.spacer { flex: 1; }
+
+.auth-demo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+
+  label { color: rgba(255,255,255,0.85); }
+}
+
+.user-id-input {
+  width: 48px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: none;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.page-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
